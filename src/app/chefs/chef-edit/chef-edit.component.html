@@ -1,0 +1,8 @@
+<h2>Modifier un chef</h2>
+<ng-container *ngIf="chef$ | async as chef">
+  <app-chef-form
+    [chef]="chef"
+    (saved)="onSaved($event)"
+    (canceled)="onCanceled()">
+  </app-chef-form>
+</ng-container>

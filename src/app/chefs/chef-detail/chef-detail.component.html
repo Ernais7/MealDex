@@ -1,0 +1,23 @@
+<ng-container *ngIf="chef$ | async as chef">
+  <div class="detail-container">
+    <img [src]="chef.photo" [alt]="chef.fullName" />
+    <h2>{{ chef.fullName }}</h2>
+    <p class="specialite">{{ chef.speciality }}</p>
+    <span class="niveau"
+      >{{ chef.experienceYears }} ans —
+      {{ chef.experienceYears | niveau }}</span
+    >
+    <p class="bio">{{ chef.bio }}</p>
+    <div class="plat-signature" *ngIf="chef.signatureDish">
+      🍽️ Plat signature : {{ chef.signatureDish }}
+    </div>
+    <div class="boutons">
+      <button class="btn-modifier" [routerLink]="['/chef', chef.id, 'edit']">
+        Modifier
+      </button>
+      <button class="btn-supprimer" (click)="supprimer(chef.id)">
+        Supprimer
+      </button>
+    </div>
+  </div>
+</ng-container>
